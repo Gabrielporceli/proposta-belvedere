@@ -138,7 +138,7 @@ export const PrecosSection = () => {
 
             <div className="rounded-xl bg-green-500/5 border border-green-500/15 px-4 py-3 mb-6">
               <p className="text-[12px] text-green-400/90 leading-relaxed">
-                Ao fechar Google Ads + Meta Ads juntos, o servico de menor valor ganha <span className="font-bold">50% de desconto</span> — Meta Ads por apenas <span className="font-bold">R$ 400/mes</span> a partir do 2o mes.
+                Ao fechar Google Ads + Meta Ads juntos, o servico de menor valor ganha <span className="font-bold">50% de desconto</span> — Meta Ads por apenas <span className="font-bold">R$ 400/mes</span>.
               </p>
             </div>
 
@@ -248,3 +248,4 @@ export const PrecosSection = () => {
     </section>
   );
 };
+
