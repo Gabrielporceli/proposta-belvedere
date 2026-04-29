@@ -29,7 +29,7 @@ const features = [
   {
     icon: BarChart3,
     title: "Gestao e crescimento do Instagram",
-    desc: "Presenca ativa no Instagram gera autoridade e confianca. Clientes que te veem postando regularmente tem mais seguranca para comprar. Cuidamos do perfil, postagem dos conteudos e analise de crescimento.",
+    desc: "Presenca ativa no Instagram gera autoridade e confianca. Clientes que te veem postando regularmente tem mais seguranca para comprar. Publicamos e gerenciamos os conteudos que voce disponibiliza, com analise estrategica de crescimento e direcionamento do perfil.",
     highlight: "Um Instagram ativo funciona como prova social e complementa as campanhas de trafego pago.",
   },
 ];
@@ -160,7 +160,7 @@ export const FeatureTabsSection = () => {
                     <div className="space-y-3">
                       {[
                         { label: "Alcance potencial", val: "45.000 pessoas" },
-                        { label: "Custo por resultado", val: "R$ 0,12" },
+                        { label: "Objetivo", val: "Captacao + Remarketing" },
                         { label: "Remarketing ativo", val: "Sim" },
                       ].map((row, j) => (
                         <div key={j} className="flex justify-between text-xs">
@@ -175,7 +175,7 @@ export const FeatureTabsSection = () => {
                     <div className="space-y-3">
                       {[
                         { label: "Seguidores atuais", val: "2.642" },
-                        { label: "Posts por mes (gestao)", val: "12-16" },
+                        { label: "Conteudos", val: "Publicados por nos" },
                         { label: "Analise de crescimento", val: "Mensal" },
                       ].map((row, j) => (
                         <div key={j} className="flex justify-between text-xs">
@@ -204,3 +204,4 @@ export const FeatureTabsSection = () => {
     </section>
   );
 };
+

@@ -15,19 +15,16 @@ const services = [
     icon: FileText,
     title: "Landing Page de Conversao",
     desc: "Pagina profissional e responsiva com foco em levar o visitante direto ao WhatsApp. Copy estrategica, design de alta conversao e estrutura pensada para Google Ads.",
-    tag: "Obrigatorio",
   },
   {
     icon: Search,
     title: "Google Ads",
     desc: "Campanhas de busca que aparecem no momento exato em que o cliente pesquisa por materiais de construcao e acabamento. Alto potencial de conversao no nicho.",
-    tag: "Recomendado",
   },
   {
     icon: Target,
     title: "Meta Ads (Facebook e Instagram)",
     desc: "Campanhas de captacao e remarketing no Facebook e Instagram. Ideal para ampliar o alcance e reimpactar quem ja visitou o site.",
-    tag: "Opcional",
   },
   {
     icon: Flame,
@@ -85,7 +82,7 @@ export const EcossistemaSection = () => {
               className="group relative rounded-2xl border border-white/5 bg-card/40 p-8 hover:border-primary/30 transition-all duration-500 hover:-translate-y-2 shadow-xl"
             >
               {service.tag && (
-                <span className={`absolute top-4 right-4 text-[9px] font-bold tracking-widest uppercase px-2 py-1 rounded-full ${service.tag === 'Obrigatorio' ? 'bg-primary/20 text-primary' : service.tag === 'Recomendado' ? 'bg-green-500/20 text-green-400' : 'bg-white/10 text-muted-foreground'}`}>
+                <span className={`absolute top-4 right-4 text-[9px] font-bold tracking-widest uppercase px-2 py-1 rounded-full ${service.tag === 'Obrigatorio' ? 'bg-primary/20 text-primary' : false
                   {service.tag}
                 </span>
               )}
@@ -103,3 +100,5 @@ export const EcossistemaSection = () => {
     </section>
   );
 };
+
+
