@@ -1,34 +1,39 @@
 ﻿import { ArrowRight } from "lucide-react";
+import goatLogo from "@/assets/goat-logo.png";
 
 export const CTASection = () => {
   return (
-    <section id="cta-final" className="py-16 sm:py-32 px-4 sm:px-6 max-w-4xl mx-auto text-center">
-      <div className="relative rounded-[2rem] border border-white/5 bg-card/60 p-8 sm:p-16 md:p-24 overflow-hidden shadow-2xl">
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-primary/20 blur-[100px] rounded-full pointer-events-none" />
-        <div className="relative">
-          <p className="text-xs font-bold tracking-[0.4em] uppercase text-primary mb-6">
-            PONTO DE PARTIDA
-          </p>
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold text-foreground mb-6 leading-tight">
-            Pronto para virar o <span className="text-primary italic">jogo</span>?
-          </h2>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-md mx-auto mb-10 leading-relaxed">
-            Vamos transformar a Shop Construcao em referencia digital na regiao. O proximo passo e seu.
-          </p>
-          <div className="flex flex-col items-center gap-6">
-            <a
-              href="https://wa.me/5565981099630?text=Ola%20Gabriel,%20analisamos%20a%20proposta%20da%20Shop%20Construcao%20e%20daremos%20continuidade%20no%20projeto"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group btn-premium inline-flex items-center gap-4 text-white font-bold text-lg sm:text-xl px-12 sm:px-16 py-5 sm:py-6 rounded-xl transition-all duration-300 hover:scale-105"
-            >
-              Iniciar Projeto
-              <ArrowRight className="w-6 h-6 group-hover:translate-x-2 transition-transform duration-300" />
-            </a>
-            <p className="text-[10px] sm:text-xs text-muted-foreground/40 uppercase tracking-[0.3em] font-medium">
-              Validade desta proposta: 7 dias uteis
-            </p>
+    <section id="cta-final" className="bg-[#6829C0] px-8 sm:px-12 md:px-16 py-24 sm:py-36">
+      <div className="max-w-6xl mx-auto">
+        <div className="flex items-start justify-between mb-16 flex-wrap gap-6">
+          <img src={goatLogo} alt="GOAT" className="h-7 w-auto object-contain brightness-0 invert" />
+          <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/50">Pronto para comecar</span>
+        </div>
+
+        <h2 className="text-[clamp(3rem,9vw,8rem)] font-bold leading-[0.9] tracking-tight text-white mb-16">
+          Pronto para<br />
+          virar o <em className="not-italic opacity-70">jogo</em>?
+        </h2>
+
+        <div className="border-t border-white/20 pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <div>
+            <p className="text-sm text-white/60 mb-1">Proximo passo</p>
+            <p className="text-base font-bold text-white">Entre em contato pelo WhatsApp e vamos comecar.</p>
           </div>
+          <a
+            href="https://wa.me/5565981099630?text=Ola%20Gabriel,%20analisamos%20a%20proposta%20da%20Shop%20Construcao%20e%20daremos%20continuidade%20no%20projeto"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-shrink-0 inline-flex items-center gap-3 bg-black text-white font-bold px-8 py-4 rounded-xl hover:bg-white hover:text-[#6829C0] transition-all duration-300 group"
+          >
+            Iniciar Projeto
+            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+          </a>
+        </div>
+
+        <div className="mt-16 pt-8 border-t border-white/10 flex items-center justify-between">
+          <span className="text-[10px] text-white/30 uppercase tracking-widest">goat.com.br</span>
+          <span className="text-[10px] text-white/30 uppercase tracking-widest">Validade: 7 dias uteis</span>
         </div>
       </div>
     </section>
