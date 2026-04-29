@@ -1,4 +1,4 @@
-﻿import { X, Check } from "lucide-react";
+﻿import { X, Check, Info } from "lucide-react";
 
 const currentCosts = [
   "Sem presenca no Google = invisivel para quem busca materiais de construcao.",
@@ -24,11 +24,12 @@ export const InvestimentoSection = () => {
           Nao e Custo, e <span className="text-primary">Investimento</span>
         </h2>
         <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-xl mx-auto">
-          Substitua a ausencia digital por uma maquina de geracao de contatos com Google Ads e Landing Page estrategica.
+          Substitua a ausencia digital por uma maquina de geracao de contatos com trafego pago e landing page estrategica.
         </p>
       </div>
 
       <div id="investimento" className="grid md:grid-cols-2 gap-6 sm:gap-8 items-stretch pt-8">
+        {/* Sem estrategia */}
         <div className="rounded-2xl border border-white/5 bg-card/50 p-6 sm:p-10 flex flex-col transition-all hover:border-white/10">
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-base sm:text-lg font-heading font-semibold text-foreground">Sem Estrategia Digital</h3>
@@ -46,17 +47,36 @@ export const InvestimentoSection = () => {
           </ul>
         </div>
 
-        <div className="group relative rounded-3xl border border-primary/30 bg-card p-6 sm:p-10 flex flex-col shadow-2xl transition-all hover:border-primary/50 overflow-visible">
+        {/* Com a Goat */}
+        <div className="group relative rounded-3xl border border-primary/30 bg-card p-6 sm:p-10 flex flex-col shadow-2xl transition-all hover:border-primary/50">
           <div className="relative flex flex-col flex-grow">
-            <h3 className="text-base sm:text-lg font-heading font-semibold text-foreground mb-2">Com a Goat</h3>
-            <div className="flex items-baseline gap-2 mb-1">
-              <span className="text-4xl sm:text-5xl font-heading font-bold text-primary">R$ 800</span>
-              <span className="text-sm text-muted-foreground">/mes</span>
+            <h3 className="text-base sm:text-lg font-heading font-semibold text-foreground mb-4">Com a Goat</h3>
+
+            {/* Aviso de composicao do investimento */}
+            <div className="rounded-xl border border-primary/15 bg-primary/5 px-4 py-3 mb-6 flex items-start gap-3">
+              <Info className="w-4 h-4 text-primary flex-shrink-0 mt-0.5" />
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Os valores de gestao cobrem exclusivamente o trabalho estrategico e operacional da Goat.
+                O investimento nas plataformas de anuncio (Google, Meta) e definido separadamente conforme seu orcamento.
+              </p>
             </div>
-            <p className="text-xs sm:text-sm text-muted-foreground mb-8 leading-relaxed">
-              Gestao de Google Ads + LP estrategica focada em WhatsApp.<br />
-              <span className="text-primary font-semibold">Transformando trafego em clientes reais.</span>
-            </p>
+
+            {/* Composicao visual */}
+            <div className="space-y-2 mb-6">
+              <div className="flex items-center justify-between text-sm rounded-lg bg-white/[0.03] border border-white/5 px-4 py-3">
+                <span className="text-muted-foreground">Gestao de campanhas</span>
+                <span className="text-foreground font-bold font-heading">a partir de R$ 800/mes</span>
+              </div>
+              <div className="flex items-center justify-between text-sm rounded-lg bg-white/[0.03] border border-white/5 px-4 py-3">
+                <span className="text-muted-foreground">Investimento na plataforma</span>
+                <span className="text-primary font-bold font-heading">definido por voce</span>
+              </div>
+              <div className="flex items-center justify-between text-sm rounded-lg bg-primary/5 border border-primary/15 px-4 py-3">
+                <span className="text-foreground font-semibold">Total mensal</span>
+                <span className="text-primary font-bold font-heading">gestao + midia</span>
+              </div>
+            </div>
+
             <ul className="space-y-4 flex-grow">
               {savingsBenefits.map((item, i) => (
                 <li key={i} className="flex items-start gap-3 text-sm text-muted-foreground">
@@ -67,6 +87,7 @@ export const InvestimentoSection = () => {
                 </li>
               ))}
             </ul>
+
             <button
               onClick={() => document.getElementById("cta-final")?.scrollIntoView({ behavior: "smooth" })}
               className="mt-10 w-full py-4 rounded-xl bg-primary text-white font-bold text-lg hover:scale-[1.02] transition-all shadow-lg shadow-primary/20"
