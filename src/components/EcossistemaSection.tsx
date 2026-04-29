@@ -13,10 +13,12 @@ const services = [
 ];
 
 export const EcossistemaSection = () => {
+  const header = useScrollReveal();
+  const grid = useScrollReveal();
   return (
     <section className="bg-black px-8 sm:px-12 md:px-16 py-24 sm:py-32">
       <div className="max-w-6xl mx-auto">
-        <div className="mb-16">
+        <div ref={header.ref} className="mb-16 transition-all duration-700" style={{ opacity: header.visible ? 1 : 0, transform: header.visible ? "translateY(0)" : "translateY(40px)" }}>
           <p className="section-label mb-6">03 · Solucoes</p>
           <div className="grid md:grid-cols-2 gap-4 items-end">
             <h2 className="text-[clamp(2rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-tight text-[#F4F4F4]">
@@ -31,7 +33,7 @@ export const EcossistemaSection = () => {
 
         <div className="border-t border-white/[0.06] mb-16" />
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.05]">
+        <div ref={grid.ref} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.05]">
           {services.map((service, i) => (
             <div key={i} className="bg-black p-8 hover:bg-[#6829C0]/5 transition-all duration-300 group">
               <div className="w-8 h-8 rounded-lg bg-white/[0.04] flex items-center justify-center mb-6 group-hover:bg-[#6829C0]/20 transition-colors">
@@ -46,3 +48,4 @@ export const EcossistemaSection = () => {
     </section>
   );
 };
+
