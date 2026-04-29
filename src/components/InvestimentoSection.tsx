@@ -47,9 +47,6 @@ export const InvestimentoSection = () => {
         </div>
 
         <div className="group relative rounded-3xl border border-primary/30 bg-card p-6 sm:p-10 flex flex-col shadow-2xl transition-all hover:border-primary/50 overflow-visible">
-          <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary px-4 py-1.5 rounded-full z-10 shadow-lg">
-            <span className="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-white uppercase">Recomendado</span>
-          </div>
           <div className="relative flex flex-col flex-grow">
             <h3 className="text-base sm:text-lg font-heading font-semibold text-foreground mb-2">Com a Goat</h3>
             <div className="flex items-baseline gap-2 mb-1">

@@ -1,104 +1,59 @@
-﻿import { Check, Globe, Search, Instagram, Target, ArrowRight } from "lucide-react";
+﻿import { Check, Globe, Search, Instagram, Target, ArrowRight, Sparkles } from "lucide-react";
 
-const modulos = [
+const servicos = [
   {
-    id: "site",
     icon: Globe,
-    tag: "Obrigatorio no Google",
-    tagColor: "bg-primary/20 text-primary border-primary/30",
     title: "Landing Page",
-    subtitle: "Pagamento unico",
     price: "R$ 1.000",
-    period: "",
-    desc: "Pagina de alta conversao focada em levar o visitante direto ao WhatsApp. Entrega em ate 7 dias uteis.",
-    items: [
-      "Design profissional e responsivo",
-      "Copy estrategica focada em WhatsApp",
-      "Mapa de calor integrado",
-      "Estrutura otimizada para Google Ads",
-      "Carregamento rapido (<2s)",
-    ],
+    tipo: "pagamento unico",
+    cor: "hsl(265 89% 65%)",
+    corBg: "bg-primary/10",
+    corBorder: "border-primary/20",
+    desc: "Pagina de alta conversao focada em levar o visitante direto ao WhatsApp. Entrega em ate 7 dias uteis. Inclui mapa de calor, copy estrategica e estrutura otimizada para trafego pago.",
+    items: ["Design responsivo e profissional", "Copy focada em conversao WhatsApp", "Mapa de calor integrado", "Estrutura otimizada para Google Ads", "Carregamento rapido (<2s)"],
   },
   {
-    id: "google",
     icon: Search,
-    tag: "Recomendado",
-    tagColor: "bg-green-500/15 text-green-400 border-green-500/25",
     title: "Google Ads",
-    subtitle: "Gestao mensal",
     price: "R$ 800",
-    period: "/mes",
-    desc: "Campanhas de busca que aparecem quando o cliente ja esta procurando. O canal de maior intencao de compra no nicho.",
-    items: [
-      "Campanhas de pesquisa no Google",
-      "Configuracao de conversoes e pixel",
-      "Otimizacao continua de lances",
-      "Alteracoes estrategicas na landing page",
-      "Relatorio mensal de performance",
-    ],
-    note: "*Valor de midia (Google Ads) nao incluso — definido conforme orcamento.",
+    tipo: "/mes",
+    cor: "hsl(142 76% 45%)",
+    corBg: "bg-green-500/10",
+    corBorder: "border-green-500/20",
+    desc: "Gestao completa das campanhas de busca. Apareca no topo do Google quando o cliente ja esta procurando materiais de construcao. Canal de maior intencao de compra no nicho.",
+    items: ["Campanhas de pesquisa no Google", "Configuracao de conversoes e rastreamento", "Otimizacao continua de lances e palavras-chave", "Alteracoes estrategicas na landing page", "Relatorio mensal de performance"],
+    note: "Valor de midia nao incluso.",
   },
   {
-    id: "meta",
     icon: Target,
-    tag: "Opcional",
-    tagColor: "bg-white/5 text-muted-foreground border-white/10",
     title: "Meta Ads",
-    subtitle: "Gestao mensal",
     price: "R$ 800",
-    period: "/mes",
-    desc: "Campanhas no Facebook e Instagram para captacao por interesse e remarketing para quem visitou o site.",
-    items: [
-      "Campanhas de captacao no Facebook/Instagram",
-      "Remarketing para visitantes do site",
-      "Configuracao de pixel e eventos",
-      "Relatorio mensal de performance",
-    ],
-    note: "*Criativos produzidos por empresa parceira especializada. *Valor de midia nao incluso.",
+    tipo: "/mes",
+    cor: "hsl(220 89% 65%)",
+    corBg: "bg-blue-500/10",
+    corBorder: "border-blue-500/20",
+    desc: "Campanhas no Facebook e Instagram para captacao por interesse e remarketing para quem visitou o site mas nao entrou em contato. Criativos produzidos por empresa parceira especializada.",
+    items: ["Campanhas de captacao no Facebook/Instagram", "Remarketing para visitantes do site", "Configuracao de pixel e eventos", "Relatorio mensal de performance"],
+    note: "Criativos produzidos por empresa parceira. Valor de midia nao incluso.",
   },
   {
-    id: "instagram",
     icon: Instagram,
-    tag: "Opcional",
-    tagColor: "bg-white/5 text-muted-foreground border-white/10",
     title: "Gestao do Instagram",
-    subtitle: "Mensalidade",
     price: "R$ 250",
-    period: "/mes",
-    desc: "Gestao profissional do perfil para fortalecer a marca, gerar autoridade e crescimento organico.",
-    items: [
-      "Postagem dos conteudos prontos",
-      "Analise de crescimento do perfil",
-      "Analise de concorrencia e perfil",
-      "Estrategia de hashtags e alcance",
-    ],
+    tipo: "/mes",
+    cor: "hsl(340 82% 60%)",
+    corBg: "bg-pink-500/10",
+    corBorder: "border-pink-500/20",
+    desc: "Gerenciamento e publicacao dos conteudos no Instagram, com analise de crescimento e direcionamento estrategico do perfil. Os conteudos criados pela sua equipe sao publicados e gerenciados por nos.",
+    items: ["Publicacao e gerenciamento dos conteudos", "Analise de crescimento do perfil", "Analise de perfil e concorrencia", "Direcionamento estrategico do feed"],
   },
 ];
 
-const combos = [
-  {
-    label: "Essencial",
-    desc: "Site + Google",
-    preco: "R$ 1.000 + R$ 800/mes",
-    destaque: false,
-    ids: ["site", "google"],
-  },
-  {
-    label: "Completo",
-    desc: "Site + Google + Meta",
-    preco: "R$ 1.000 + R$ 1.600/mes",
-    destaque: true,
-    ids: ["site", "google", "meta"],
-    bonus: "A partir do 2o mes: Meta com 50% OFF = R$ 400/mes",
-  },
-  {
-    label: "Full Stack",
-    desc: "Site + Google + Meta + Instagram",
-    preco: "R$ 1.000 + R$ 1.850/mes",
-    destaque: false,
-    ids: ["site", "google", "meta", "instagram"],
-    bonus: "A partir do 2o mes: Meta com 50% OFF = R$ 400/mes",
-  },
+const barData = [
+  { label: "Apenas\nRedes Sociais", val: 10 },
+  { label: "Google Ads\n+ Site", val: 62 },
+  { label: "Google + Meta\n+ Site", val: 85 },
+  { label: "Ecossistema\nCompleto", val: 100 },
 ];
 
 export const PrecosSection = () => {
@@ -110,91 +65,163 @@ export const PrecosSection = () => {
           Monte o seu plano
         </h2>
         <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto">
-          Escolha os servicos que fazem sentido para o seu momento. A landing page e obrigatoria para quem faz Google Ads. O restante e modular.
+          Cada servico funciona de forma independente. Quanto mais canais combinados, maior o alcance e a conversao.
         </p>
       </div>
 
-      {/* Modulos */}
-      <div className="grid sm:grid-cols-2 gap-6 mb-16">
-        {modulos.map((mod) => (
-          <div key={mod.id} className="group relative rounded-2xl border border-white/5 bg-card/40 p-8 hover:border-white/10 transition-all duration-500 overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/3 to-transparent opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-
-            <div className="relative">
-              <div className="flex items-start justify-between mb-6">
-                <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary transition-colors duration-300">
-                  <mod.icon className="w-5 h-5 text-primary group-hover:text-white transition-colors" />
-                </div>
-                <span className={`text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full border ${mod.tagColor}`}>
-                  {mod.tag}
+      {/* Grafico de barras - potencial */}
+      <div className="mb-20 rounded-2xl border border-white/5 bg-card/40 p-8 overflow-hidden">
+        <div className="mb-8">
+          <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-muted-foreground/50 mb-1">Visualizacao</p>
+          <h3 className="text-lg sm:text-xl font-heading font-bold text-foreground">Potencial de alcance por combinacao de canais</h3>
+        </div>
+        <div className="flex items-end justify-around gap-3 h-48">
+          {barData.map((item, i) => (
+            <div key={i} className="flex-1 flex flex-col items-center gap-3">
+              <div className="w-full flex flex-col items-center justify-end h-40">
+                <span className="text-xs font-bold mb-1" style={{ color: i === 0 ? "rgba(255,255,255,0.3)" : "hsl(265 89% 75%)" }}>
+                  {i === 0 ? "" : `${item.val}%`}
                 </span>
+                <div
+                  className="w-full rounded-t-lg"
+                  style={{
+                    height: `${item.val}%`,
+                    background: i === 3
+                      ? "linear-gradient(to top, hsl(265 89% 40%), hsl(265 89% 70%))"
+                      : i === 0
+                      ? "rgba(255,255,255,0.05)"
+                      : "linear-gradient(to top, hsl(265 89% 30%), hsl(265 89% 55%))",
+                    boxShadow: i > 0 ? "0 -4px 20px hsl(265 89% 50% / 0.25)" : "none",
+                  }}
+                />
               </div>
-
-              <h3 className="text-xl sm:text-2xl font-heading font-bold text-foreground mb-1">{mod.title}</h3>
-              <p className="text-[11px] text-muted-foreground/60 uppercase tracking-widest mb-4 font-medium">{mod.subtitle}</p>
-
-              <div className="flex items-baseline gap-1 mb-4">
-                <span className="text-3xl sm:text-4xl font-heading font-bold text-foreground">{mod.price}</span>
-                {mod.period && <span className="text-sm text-muted-foreground">{mod.period}</span>}
-              </div>
-
-              <p className="text-sm text-muted-foreground leading-relaxed mb-6">{mod.desc}</p>
-
-              <ul className="space-y-3">
-                {mod.items.map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
-                    <div className="w-4 h-4 rounded-full bg-primary/15 flex items-center justify-center flex-shrink-0">
-                      <Check className="w-2.5 h-2.5 text-primary" />
-                    </div>
-                    {item}
-                  </li>
-                ))}
-              </ul>
-
-              {mod.note && (
-                <p className="text-[11px] text-muted-foreground/40 italic mt-6 pt-4 border-t border-white/5 leading-relaxed">{mod.note}</p>
-              )}
+              <span className="text-[10px] text-center text-muted-foreground/60 leading-tight whitespace-pre-line font-medium">{item.label}</span>
             </div>
+          ))}
+        </div>
+        <p className="text-[11px] text-muted-foreground/40 italic mt-6 pt-4 border-t border-white/5">
+          *Representacao relativa do potencial de alcance e conversao por combinacao de canais. Resultados variam conforme investimento em midia e mercado local.
+        </p>
+      </div>
+
+      {/* Full Stack - destaque */}
+      <div className="relative rounded-2xl border border-primary/40 bg-gradient-to-br from-primary/5 via-card to-card p-8 sm:p-10 mb-12 overflow-hidden shadow-2xl shadow-primary/5">
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-primary px-5 py-1.5 rounded-full shadow-lg shadow-primary/30 z-10">
+          <Sparkles className="w-3 h-3 text-white" />
+          <span className="text-[10px] font-bold tracking-[0.25em] uppercase text-white">Mais Popular</span>
+        </div>
+        <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-primary/5 blur-3xl pointer-events-none" />
+
+        <div className="relative grid md:grid-cols-2 gap-8 items-start">
+          <div>
+            <h3 className="text-2xl sm:text-3xl font-heading font-bold text-foreground mb-2">Full Stack</h3>
+            <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+              Todos os canais integrados. Maior alcance, maior conversao, ecossistema digital completo.
+            </p>
+            <div className="space-y-2 mb-6">
+              {[
+                { label: "Landing Page", val: "R$ 1.000", obs: "pagamento unico" },
+                { label: "Google Ads", val: "R$ 800/mes", obs: "gestao" },
+                { label: "Meta Ads", val: "R$ 800/mes", obs: "gestao" },
+                { label: "Instagram", val: "R$ 250/mes", obs: "gestao" },
+              ].map((row, i) => (
+                <div key={i} className="flex items-center justify-between text-sm py-2 border-b border-white/5 last:border-0">
+                  <div className="flex items-center gap-2">
+                    <Check className="w-3.5 h-3.5 text-primary flex-shrink-0" />
+                    <span className="text-foreground">{row.label}</span>
+                    <span className="text-[10px] text-muted-foreground/50 uppercase tracking-wider">{row.obs}</span>
+                  </div>
+                  <span className="text-primary font-bold font-heading">{row.val}</span>
+                </div>
+              ))}
+            </div>
+            <div className="rounded-xl bg-green-500/5 border border-green-500/15 px-4 py-3 mb-6">
+              <p className="text-[12px] text-green-400/90 leading-relaxed">
+                A partir do 2o mes: Meta Ads com <span className="font-bold">50% OFF</span> — gestao por apenas <span className="font-bold">R$ 400/mes</span> ao fechar Google + Meta juntos.
+              </p>
+            </div>
+            <button
+              onClick={() => document.getElementById("cta-final")?.scrollIntoView({ behavior: "smooth" })}
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl bg-primary text-white font-bold text-base hover:scale-[1.02] transition-all shadow-lg shadow-primary/20"
+            >
+              Quero o Full Stack
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Grafico donut */}
+          <div className="flex flex-col items-center justify-center gap-4">
+            <div className="relative w-44 h-44">
+              <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
+                <circle cx="50" cy="50" r="35" fill="none" stroke="hsl(265 89% 60%)" strokeWidth="18" strokeDasharray="55 165" strokeDashoffset="0" />
+                <circle cx="50" cy="50" r="35" fill="none" stroke="hsl(220 89% 60%)" strokeWidth="18" strokeDasharray="55 165" strokeDashoffset="-55" />
+                <circle cx="50" cy="50" r="35" fill="none" stroke="hsl(340 82% 60%)" strokeWidth="18" strokeDasharray="20 165" strokeDashoffset="-110" />
+                <circle cx="50" cy="50" r="35" fill="none" stroke="hsl(265 89% 30%)" strokeWidth="18" strokeDasharray="35 165" strokeDashoffset="-130" />
+              </svg>
+              <div className="absolute inset-0 flex flex-col items-center justify-center">
+                <span className="text-xs text-muted-foreground/60 font-medium">canais</span>
+                <span className="text-2xl font-heading font-bold text-foreground">4</span>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-x-6 gap-y-2">
+              {[
+                { cor: "bg-primary", label: "Google Ads" },
+                { cor: "bg-blue-500", label: "Meta Ads" },
+                { cor: "bg-pink-500", label: "Instagram" },
+                { cor: "bg-primary/30", label: "Landing Page" },
+              ].map((item, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <div className={`w-2 h-2 rounded-full flex-shrink-0 ${item.cor}`} />
+                  <span className="text-[11px] text-muted-foreground">{item.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Servicos individuais */}
+      <div className="flex items-center gap-3 mb-8">
+        <div className="h-px flex-1 bg-white/5" />
+        <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-muted-foreground/40">Ou contrate individualmente</span>
+        <div className="h-px flex-1 bg-white/5" />
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-5">
+        {servicos.map((mod, i) => (
+          <div key={i} className={`group relative rounded-2xl border ${mod.corBorder} bg-card/30 p-7 hover:bg-card/50 transition-all duration-400 overflow-hidden`}>
+            <div className="flex items-start justify-between mb-5">
+              <div className={`w-10 h-10 rounded-xl ${mod.corBg} flex items-center justify-center`} style={{ color: mod.cor }}>
+                <mod.icon className="w-5 h-5" />
+              </div>
+              <div className="text-right">
+                <div className="text-xl font-heading font-bold text-foreground">{mod.price}</div>
+                <div className="text-[10px] text-muted-foreground/60 uppercase tracking-widest">{mod.tipo}</div>
+              </div>
+            </div>
+            <h3 className="text-lg font-heading font-bold text-foreground mb-2">{mod.title}</h3>
+            <p className="text-sm text-muted-foreground leading-relaxed mb-5">{mod.desc}</p>
+            <ul className="space-y-2">
+              {mod.items.map((item, j) => (
+                <li key={j} className="flex items-center gap-2.5 text-xs text-muted-foreground">
+                  <div className="w-1 h-1 rounded-full flex-shrink-0" style={{ backgroundColor: mod.cor }} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            {mod.note && (
+              <p className="text-[11px] text-muted-foreground/40 italic mt-5 pt-4 border-t border-white/5">{mod.note}</p>
+            )}
           </div>
         ))}
       </div>
 
-      {/* Combos sugeridos */}
-      <div className="mb-6">
-        <div className="flex items-center gap-3 mb-8">
-          <div className="h-px flex-1 bg-white/5" />
-          <span className="text-[11px] font-bold tracking-[0.3em] uppercase text-muted-foreground/50">Combinacoes sugeridas</span>
-          <div className="h-px flex-1 bg-white/5" />
-        </div>
-
-        <div className="grid sm:grid-cols-3 gap-5">
-          {combos.map((combo, i) => (
-            <div key={i} className={`relative rounded-2xl p-6 border transition-all duration-300 ${combo.destaque ? 'border-primary/40 bg-primary/5 shadow-lg shadow-primary/5' : 'border-white/5 bg-card/30'}`}>
-              {combo.destaque && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-primary px-4 py-1 rounded-full">
-                  <span className="text-[10px] font-bold tracking-widest uppercase text-white">Mais popular</span>
-                </div>
-              )}
-              <div className="text-sm font-heading font-bold text-foreground mb-1">{combo.label}</div>
-              <div className="text-xs text-muted-foreground mb-4">{combo.desc}</div>
-              <div className="text-base font-bold text-primary mb-3">{combo.preco}</div>
-              {combo.bonus && (
-                <div className="text-[11px] text-green-400/80 bg-green-500/5 border border-green-500/15 rounded-xl px-3 py-2 leading-relaxed">
-                  {combo.bonus}
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* CTA interno */}
       <div className="text-center mt-12">
         <button
           onClick={() => document.getElementById("cta-final")?.scrollIntoView({ behavior: "smooth" })}
           className="inline-flex items-center gap-3 text-sm font-bold text-primary hover:text-white transition-colors group"
         >
-          Escolher meu plano
+          Montar meu plano
           <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
         </button>
       </div>
