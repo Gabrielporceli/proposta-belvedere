@@ -1,4 +1,5 @@
-﻿import { Search, FileText, Flame, Target, BarChart3, Pencil, Instagram, Zap } from "lucide-react";
+﻿import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { Search, FileText, Flame, Target, BarChart3, Pencil, Instagram, Zap } from "lucide-react";
 
 const services = [
   { icon: FileText, title: "Landing Page de Conversao", desc: "Pagina profissional focada em levar o visitante direto ao WhatsApp. Copy estrategica, design de alta conversao e estrutura otimizada para Google Ads." },
@@ -48,4 +49,5 @@ export const EcossistemaSection = () => {
     </section>
   );
 };
+
 
