@@ -1,11 +1,56 @@
-﻿import { Check, TrendingUp, Users, Search, Smartphone, BarChart3, Zap, Target, Instagram } from "lucide-react";
+﻿import { useEffect, useRef, useState } from "react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+
+function useCountUp(target: number, duration = 1800, decimals = 0) {
+  const [count, setCount] = useState(0);
+  const [started, setStarted] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) { setStarted(true); observer.unobserve(el); }
+    }, { threshold: 0.3 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!started) return;
+    const start = performance.now();
+    const tick = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const ease = 1 - Math.pow(1 - progress, 3);
+      setCount(parseFloat((ease * target).toFixed(decimals)));
+      if (progress < 1) requestAnimationFrame(tick);
+      else setCount(target);
+    };
+    requestAnimationFrame(tick);
+  }, [started, target, duration, decimals]);
+
+  return { ref, count };
+}
+import { Check, TrendingUp, Users, Search, Smartphone, BarChart3, Zap, Target, Instagram } from "lucide-react";
 
 const nichoStats = [
-  { value: "1.2M+", label: "buscas/mes por material de construcao no Brasil" },
-  { value: "76%", label: "das buscas locais resultam em visita ou contato" },
-  { value: "88%", label: "dos consumidores pesquisam online antes de comprar" },
-  { value: "R$ 0,90", label: "CPC medio no setor — um dos mais baixos do mercado" },
+  { target: 1.2, suffix: "M+", label: "buscas/mes por material de construcao no Brasil", decimals: 1 },
+  { target: 76, suffix: "%", label: "das buscas locais resultam em visita ou contato", decimals: 0 },
+  { target: 88, suffix: "%", label: "dos consumidores pesquisam online antes de comprar", decimals: 0 },
+  { target: 0.90, prefix: "R$ ", suffix: "", label: "CPC medio no setor — um dos mais baixos do mercado", decimals: 2 },
 ];
+
+function StatCard({ stat }: { stat: typeof nichoStats[0] }) {
+  const { ref, count } = useCountUp(stat.target, 1800, stat.decimals);
+  const display = `${stat.prefix ?? ""}${stat.decimals === 2 ? count.toFixed(2).replace(".", ",") : count}${stat.suffix}`;
+  return (
+    <div ref={ref} className="bg-black p-8 hover:bg-white/[0.02] transition-colors">
+      <div className="text-[clamp(1.8rem,4vw,3rem)] font-bold text-[#6829C0] leading-none mb-3 tabular-nums">{display}</div>
+      <div className="text-xs text-white/40 leading-relaxed">{stat.label}</div>
+    </div>
+  );
+}
+
 
 const googleData = [
   { label: "material de construcao Mato Grosso", volume: "12.100/mes", intencao: "Alta" },
@@ -80,10 +125,7 @@ export const FeatureTabsSection = () => {
         {/* Stats */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-px bg-white/[0.04] mb-16">
           {nichoStats.map((stat, i) => (
-            <div key={i} className="bg-black p-8 hover:bg-white/[0.02] transition-colors">
-              <div className="text-[clamp(1.8rem,4vw,3rem)] font-bold text-[#6829C0] leading-none mb-3">{stat.value}</div>
-              <div className="text-xs text-white/40 leading-relaxed">{stat.label}</div>
-            </div>
+            <StatCard key={i} stat={stat} />
           ))}
         </div>
 
@@ -176,3 +218,6 @@ export const FeatureTabsSection = () => {
     </section>
   );
 };
+
+
+

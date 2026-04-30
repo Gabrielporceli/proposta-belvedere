@@ -155,7 +155,7 @@ export const PrecosSection = () => {
                   <mod.icon className="w-4 h-4 text-[#6829C0]" />
                 </div>
                 <div className="text-right">
-                  {mod.price ? (<><div className="text-lg font-bold text-[#F4F4F4]">{mod.price}</div><div className="text-[9px] text-white/30 uppercase tracking-widest">{mod.tipo}</div></>) : (<div className="text-xs font-bold text-[#6829C0] uppercase tracking-widest leading-tight text-right">Monte seu plano<br />personalizado</div>)}
+                  {mod.price ? (<><div className="text-lg font-bold text-[#F4F4F4]">{mod.price}</div><div className="text-[9px] text-white/30 uppercase tracking-widest">{mod.tipo}</div></>) : (<div className="text-xs text-white/30 uppercase tracking-widest">Sob consulta</div>)}
                 </div>
               </div>
               <h3 className="text-base font-bold text-[#F4F4F4] mb-2">{mod.title}</h3>
@@ -183,4 +183,5 @@ export const PrecosSection = () => {
     </section>
   );
 };
+
 

@@ -3,21 +3,21 @@ import goatLogo from "@/assets/goat-logo.png";
 
 export const CTASection = () => {
   return (
-    <section id="cta-final" className="bg-[#6829C0] px-8 sm:px-12 md:px-16 py-24 sm:py-36">
+    <section id="cta-final" className="bg-[#6829C0] px-8 sm:px-12 md:px-16 py-20 sm:py-28">
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-start justify-between mb-16 flex-wrap gap-6">
-          <img src={goatLogo} alt="GOAT" className="h-7 w-auto object-contain brightness-0 invert" />
-          <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/50">Pronto para comecar</span>
+        <div className="flex items-start justify-between mb-12 flex-wrap gap-4">
+          <img src={goatLogo} alt="GOAT" className="h-6 w-auto object-contain brightness-0 invert" />
+          <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/40">Pronto para comecar</span>
         </div>
 
-        <h2 className="text-[clamp(3rem,9vw,8rem)] font-bold leading-[0.9] tracking-tight text-white mb-16">
+        <h2 className="text-[clamp(3rem,9vw,8rem)] font-bold leading-[0.9] tracking-tight text-white mb-12">
           Pronto para<br />
-          virar o <em className="not-italic opacity-70">jogo</em>?
+          virar o <em className="not-italic text-white">jogo</em>?
         </h2>
 
-        <div className="border-t border-white/20 pt-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div className="border-t border-white/20 pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
           <div>
-            <p className="text-sm text-white/60 mb-1">Proximo passo</p>
+            <p className="text-sm text-white/50 mb-1">Proximo passo</p>
             <p className="text-base font-bold text-white">Entre em contato pelo WhatsApp e vamos comecar.</p>
           </div>
           <a
@@ -31,9 +31,8 @@ export const CTASection = () => {
           </a>
         </div>
 
-        <div className="mt-16 pt-8 border-t border-white/10 flex items-center justify-between">
-          <span className="text-[10px] text-white/30 uppercase tracking-widest">goat.com.br</span>
-          <span className="text-[10px] text-white/30 uppercase tracking-widest">Validade: 7 dias uteis</span>
+        <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-end">
+          <span className="text-[10px] text-white/25 uppercase tracking-widest">Validade: 7 dias uteis</span>
         </div>
       </div>
     </section>
