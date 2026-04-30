@@ -64,7 +64,7 @@ export const PrecosSection = () => {
             {barData.map((item, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-3 h-full">
                 <div className="flex-1 flex flex-col items-center justify-end w-full">
-                  <span className="text-xs font-bold mb-1 tabular-nums" style={{ color: i === 0 ? "transparent" : "#6829C0", opacity: animated ? 1 : 0, transition: `opacity 0.4s ease ${i*120+300}ms` }}>
+                  <span className="text-xs font-bold mb-1 tabular-nums" style={{ color: i === 0 ? "transparent" : "#6829C0", opacity: chart.animated ? 1 : 0, transition: `opacity 0.4s ease ${i*120+300}ms` }}>
                     {i === 0 ? "—" : `${item.val}%`}
                   </span>
                   <div className="w-full rounded-t-lg" style={{
@@ -183,3 +183,4 @@ export const PrecosSection = () => {
     </section>
   );
 };
+
