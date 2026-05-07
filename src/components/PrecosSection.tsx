@@ -1,5 +1,5 @@
-﻿import { useEffect, useRef, useState } from "react";
-import { Check, Globe, Search, Instagram, Target, ArrowRight, Sparkles, MessageCircle } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Check, Globe, Search, Target, ArrowRight, Sparkles, MessageCircle, FileText, RefreshCw, Activity } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 function useBarAnimate() {
@@ -23,16 +23,20 @@ function useBarAnimate() {
 }
 
 const servicos = [
-  { icon: Globe, title: "Landing Page", price: "R$ 1.000", tipo: "pagamento unico", desc: "Pagina de alta conversao focada em levar o visitante direto ao WhatsApp. Entrega em ate 7 dias uteis. Inclui mapa de calor, copy estrategica e estrutura otimizada para trafego pago.", items: ["Design responsivo e profissional","Copy focada em conversao WhatsApp","Mapa de calor integrado","Estrutura otimizada para Google Ads","Carregamento rapido (<2s)"] },
-  { icon: Search, title: "Google Ads", price: "R$ 800", tipo: "/mes", desc: "Gestao completa das campanhas de busca. Apareca no topo do Google quando o cliente ja esta procurando materiais de construcao.", items: ["Campanhas de pesquisa no Google","Configuracao de conversoes e rastreamento","Otimizacao continua de lances e palavras-chave","Alteracoes estrategicas na landing page","Relatorio mensal de performance"], note: "Valor de midia nao incluso. Contrato minimo de 6 meses." },
-  { icon: Target, title: "Meta Ads", price: "R$ 800", tipo: "/mes", desc: "Campanhas no Facebook e Instagram para captacao por interesse e remarketing para quem visitou o site mas nao entrou em contato.", items: ["Campanhas de captacao no Facebook/Instagram","Remarketing para visitantes do site","Configuracao de pixel e eventos","Relatorio mensal de performance"], note: "Criativos produzidos por empresa parceira. Valor de midia nao incluso. Contrato minimo de 6 meses." },
-  { icon: Instagram, title: "Gestao do Instagram", price: null, tipo: "personalizado", desc: "Gerenciamos e publicamos os conteudos que voce disponibiliza, com analise de crescimento, direcionamento estrategico e analise de perfil.", items: ["Publicacao e gerenciamento dos conteudos","Analise de crescimento do perfil","Analise de perfil e concorrencia","Direcionamento estrategico do feed"] },
+  { icon: Search, title: "Search Google", price: "R$ 800", tipo: "/mês", desc: "Apareça no topo do Google quando alguém busca bebida agora.", items: ["Palavras-chave de alta intenção","Negativação de termos irrelevantes","Relatório de pedidos por campanha"], plataforma: "google" },
+  { icon: Target, title: "Vendas Meta", price: "R$ 800", tipo: "/mês", desc: "Campanhas de catálogo no Instagram e Facebook focadas em fechar pedido.", items: ["Catálogo de combos e fardos","Públicos por interesse e comportamento","Otimização por compra/conversa"], plataforma: "meta" },
+  { icon: MessageCircle, title: "Leads Meta", price: "R$ 800", tipo: "/mês", desc: "Geração de pedidos via formulário ou conversa direta no WhatsApp.", items: ["Formulários nativos ou WhatsApp","Segmentação por bairro","Qualificação de pedidos de evento"], plataforma: "meta" },
+  { icon: Sparkles, title: "Panfletagem Digital (Meta)", price: "R$ 500", tipo: "/mês", desc: "Distribuição massiva nos bairros do seu raio de entrega.", items: ["Alcance regional do raio de entrega","Visita ao perfil e reconhecimento","Frequência estratégica"], plataforma: "meta" },
+  { icon: Globe, title: "Google Meu Negócio", price: "R$ 500", tipo: "/mês", desc: "Gestão e patrocínio da ficha pra dominar o Google Maps do bairro.", items: ["Otimização de fotos e horários","Gestão e resposta de avaliações","Google Maps Ads"], plataforma: "google" },
+  { icon: RefreshCw, title: "Remarketing Mensagem (Meta)", price: "R$ 800", tipo: "/mês", desc: "Reimpacta no Instagram e Facebook quem clicou no anúncio mas não pediu.", items: ["Anúncio que abre no Direct/Messenger","Públicos de remarketing inteligentes","Resgate de pedido perdido"], plataforma: "meta" },
+  { icon: FileText, title: "Landing Page", price: "R$ 1.000", tipo: "único", desc: "Página objetiva que joga o cliente direto no WhatsApp da Belvedere.", items: ["Mobile-first, super rápida","Combos, formas de pagamento e área de entrega","Botão de WhatsApp em destaque"], plataforma: "site" },
+  { icon: Activity, title: "Traqueamento de Página", price: "Incluso", tipo: "advantage", desc: "Pixel, eventos e relatórios pra medir cada clique no WhatsApp.", items: ["Configuração de pixel Google e Meta","Eventos de WhatsApp e formulário","Relatórios de pedido por origem"], plataforma: "site" },
 ];
 
 const barData = [
-  { label: "Apenas\nRedes Sociais", val: 10 },
-  { label: "Google Ads\n+ Site", val: 62 },
-  { label: "Google + Meta\n+ Site", val: 85 },
+  { label: "Apenas\nIndicação", val: 10 },
+  { label: "Google Meu\nNegócio + Meta", val: 55 },
+  { label: "Google + Meta\n+ WhatsApp", val: 82 },
   { label: "Ecossistema\nCompleto", val: 100 },
 ];
 
@@ -50,16 +54,16 @@ export const PrecosSection = () => {
           <p className="text-[10px] font-bold tracking-[0.4em] uppercase text-[#6829C0] mb-6">06 · Investimento</p>
           <div className="grid md:grid-cols-2 gap-4 items-end">
             <h2 className="text-[clamp(2rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-tight text-[#F4F4F4]">Monte o seu<br /><em className="text-[#6829C0] not-italic">plano.</em></h2>
-            <p className="text-sm text-white/40 leading-relaxed max-w-xs md:ml-auto">Cada servico funciona de forma independente. Contratos de no minimo 6 meses.</p>
+            <p className="text-sm text-white/40 leading-relaxed max-w-xs md:ml-auto">Cada serviço funciona de forma independente. Contratos de no mínimo 6 meses.</p>
           </div>
         </div>
 
         <div className="border-t border-white/[0.06] mb-16" />
 
-        {/* Grafico */}
+        {/* Gráfico */}
         <div ref={chart.ref} className="border border-white/[0.06] rounded-2xl p-8 mb-16 bg-white/[0.01]">
-          <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/30 mb-1">Potencial de alcance por combinacao</p>
-          <p className="text-xs text-white/20 italic mb-10">*Representacao relativa. Resultados variam conforme investimento em midia e mercado local.</p>
+          <p className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/30 mb-1">Potencial de pedido por combinação</p>
+          <p className="text-xs text-white/20 italic mb-10">*Representação relativa. Resultado varia conforme verba de mídia, raio de entrega e concorrência local.</p>
           <div className="flex items-end justify-around gap-3" style={{ height: "200px" }}>
             {barData.map((item, i) => (
               <div key={i} className="flex-1 flex flex-col items-center gap-3 h-full">
@@ -81,73 +85,67 @@ export const PrecosSection = () => {
           </div>
         </div>
 
-        {/* Full Stack */}
-        <div ref={fullstack.ref} className="relative border border-[#6829C0]/30 rounded-2xl p-8 sm:p-10 mb-5 bg-[#6829C0]/[0.04] overflow-visible transition-all duration-700" style={{ opacity: fullstack.visible ? 1 : 0, transform: fullstack.visible ? "translateY(0)" : "translateY(50px)" }}>
-          <div className="absolute -top-4 left-8 flex items-center gap-2 bg-[#6829C0] px-4 py-1.5 rounded-full shadow-lg z-10">
-            <Sparkles className="w-3 h-3 text-white" />
-            <span className="text-[9px] font-bold tracking-[0.3em] uppercase text-white">Mais Popular</span>
+        {/* Packages */}
+        <div ref={fullstack.ref} className="grid lg:grid-cols-3 gap-6 mb-10">
+          {/* Starter */}
+          <div className="border border-white/[0.06] rounded-2xl p-8 bg-white/[0.01] flex flex-col">
+            <h3 className="text-xl font-bold text-white mb-2">Starter</h3>
+            <div className="text-3xl font-bold text-[#6829C0] mb-1">R$ 750<span className="text-xs text-white/30 font-normal"> /mês</span></div>
+            <div className="text-[10px] text-white/40 mb-6">Pra colocar a Belvedere no mapa do bairro</div>
+            <ul className="space-y-4 mb-8 flex-grow">
+              <li className="flex items-center gap-2 text-sm text-white/50"><Check className="w-4 h-4 text-[#6829C0]" /> Google Meu Negócio</li>
+              <li className="flex items-center gap-2 text-sm text-white/50"><Check className="w-4 h-4 text-[#6829C0]" /> Meta Panfletagem Digital</li>
+            </ul>
+            <button onClick={() => document.getElementById("cta-final")?.scrollIntoView({ behavior: "smooth" })} className="w-full py-3 rounded-xl border border-[#6829C0]/30 text-white font-bold hover:bg-[#6829C0] transition-all">Selecionar</button>
           </div>
-          <div className="grid md:grid-cols-2 gap-10 items-start pt-2">
-            <div>
-              <h3 className="text-2xl sm:text-3xl font-bold text-[#F4F4F4] mb-2">Full Stack</h3>
-              <p className="text-sm text-white/40 mb-8 leading-relaxed">Todos os canais integrados. Maior alcance, maior conversao, ecossistema digital completo. Contrato minimo de 6 meses.</p>
-              <div className="border border-white/[0.06] rounded-xl overflow-hidden mb-6">
-                {[
-                  { label: "Landing Page", val: "R$ 1.000", obs: "pagamento unico" },
-                  { label: "Google Ads", val: "R$ 800/mes", obs: "gestao" },
-                  { label: "Meta Ads", val: "R$ 800/mes", obs: "gestao" },
-                  { label: "Instagram", val: "R$ 250/mes", obs: "gestao" },
-                ].map((row, i) => (
-                  <div key={i} className="flex items-center justify-between px-5 py-3.5 border-b border-white/[0.04] last:border-0 bg-white/[0.02] hover:bg-white/[0.04] transition-colors">
-                    <div className="flex items-center gap-2">
-                      <Check className="w-3 h-3 text-[#6829C0] flex-shrink-0" />
-                      <span className="text-sm text-[#F4F4F4] font-medium">{row.label}</span>
-                      <span className="text-[9px] text-white/25 uppercase tracking-wider hidden sm:inline">{row.obs}</span>
-                    </div>
-                    <span className="text-sm font-bold text-[#6829C0]">{row.val}</span>
-                  </div>
-                ))}
-              </div>
-              <div className="border border-green-500/15 bg-green-500/[0.04] rounded-xl px-4 py-3 mb-8">
-                <p className="text-xs text-green-400/80 leading-relaxed">Ao fechar Google Ads + Meta Ads juntos, o servico de menor valor ganha <strong>50% de desconto</strong> — Meta Ads por apenas <strong>R$ 400/mes</strong>.</p>
-              </div>
-              <button onClick={() => document.getElementById("cta-final")?.scrollIntoView({ behavior: "smooth" })} className="inline-flex items-center gap-3 bg-[#6829C0] text-white font-bold px-8 py-4 rounded-xl hover:bg-[#7a35d8] hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 group">
-                Quero o Full Stack
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
-            </div>
-            <div className="flex flex-col items-center gap-6 justify-center">
-              <div className="relative w-40 h-40">
-                <svg viewBox="0 0 100 100" className="w-full h-full -rotate-90">
-                  <circle cx="50" cy="50" r="35" fill="none" stroke="#6829C0" strokeWidth="18" strokeDasharray="55 165" strokeDashoffset="0" />
-                  <circle cx="50" cy="50" r="35" fill="none" stroke="#4a1d8a" strokeWidth="18" strokeDasharray="55 165" strokeDashoffset="-55" />
-                  <circle cx="50" cy="50" r="35" fill="none" stroke="#7c3aed" strokeWidth="18" strokeDasharray="20 165" strokeDashoffset="-110" />
-                  <circle cx="50" cy="50" r="35" fill="none" stroke="#2d1260" strokeWidth="18" strokeDasharray="35 165" strokeDashoffset="-130" />
-                </svg>
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <span className="text-xs text-white/30">canais</span>
-                  <span className="text-2xl font-bold text-[#F4F4F4]">4</span>
-                </div>
-              </div>
-              <div className="grid grid-cols-2 gap-x-8 gap-y-2">
-                {[{ cor: "bg-[#6829C0]", label: "Google Ads" }, { cor: "bg-[#4a1d8a]", label: "Meta Ads" }, { cor: "bg-[#7c3aed]", label: "Instagram" }, { cor: "bg-[#2d1260]", label: "Landing Page" }].map((item, i) => (
-                  <div key={i} className="flex items-center gap-2">
-                    <div className={`w-2 h-2 rounded-full flex-shrink-0 ${item.cor}`} />
-                    <span className="text-xs text-white/40">{item.label}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
+
+          {/* Basic */}
+          <div className="border border-[#6829C0]/30 rounded-2xl p-8 bg-[#6829C0]/[0.02] flex flex-col relative scale-105 z-10">
+            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#6829C0] text-[9px] font-bold px-3 py-1 rounded-full text-white uppercase tracking-widest">Mais Equilibrado</div>
+            <h3 className="text-xl font-bold text-white mb-2">Basic</h3>
+            <div className="text-3xl font-bold text-[#6829C0] mb-1">R$ 1.300<span className="text-xs text-white/30 font-normal"> /mês</span></div>
+            <div className="text-[10px] text-white/40 mb-6">Presença local + resgate de pedido perdido</div>
+            <ul className="space-y-4 mb-8 flex-grow">
+              <li className="flex items-center gap-2 text-sm text-white/50"><Check className="w-4 h-4 text-[#6829C0]" /> Google Meu Negócio</li>
+              <li className="flex items-center gap-2 text-sm text-white/50"><Check className="w-4 h-4 text-[#6829C0]" /> Meta Panfletagem Digital</li>
+              <li className="flex items-center gap-2 text-sm text-white/50"><Check className="w-4 h-4 text-[#6829C0]" /> Remarketing Mensagem (Meta)</li>
+            </ul>
+            <button onClick={() => document.getElementById("cta-final")?.scrollIntoView({ behavior: "smooth" })} className="w-full py-3 rounded-xl bg-[#6829C0] text-white font-bold hover:bg-[#7a35d8] transition-all">Selecionar</button>
+          </div>
+
+          {/* Advantage */}
+          <div className="border border-white/[0.06] rounded-2xl p-8 bg-white/[0.01] flex flex-col">
+            <h3 className="text-xl font-bold text-white mb-2">Advantage</h3>
+            <div className="text-3xl font-bold text-[#6829C0] mb-1">R$ 1.600<span className="text-xs text-white/30 font-normal"> /mês</span></div>
+            <div className="text-[10px] text-white/40 mb-6">+ R$ 800 Landing Page (pagamento único)</div>
+            <ul className="space-y-4 mb-8 flex-grow">
+              <li className="flex items-center gap-2 text-sm text-white/50"><Check className="w-4 h-4 text-[#6829C0]" /> Landing Page (de R$ 1.000 por R$ 800)</li>
+              <li className="flex items-center gap-2 text-sm text-white/50"><Check className="w-4 h-4 text-[#6829C0]" /> Traqueamento de Página</li>
+              <li className="flex items-center gap-2 text-sm text-white/50"><Check className="w-4 h-4 text-[#6829C0]" /> Search Google</li>
+              <li className="flex items-center gap-2 text-sm text-white/50"><Check className="w-4 h-4 text-[#6829C0]" /> Google Meu Negócio</li>
+              <li className="flex items-center gap-2 text-sm text-white/50"><Check className="w-4 h-4 text-[#6829C0]" /> Meta Panfletagem Digital</li>
+              <li className="flex items-center gap-2 text-sm text-white/50"><Check className="w-4 h-4 text-[#6829C0]" /> Remarketing Mensagem (Meta)</li>
+            </ul>
+            <button onClick={() => document.getElementById("cta-final")?.scrollIntoView({ behavior: "smooth" })} className="w-full py-3 rounded-xl border border-[#6829C0]/30 text-white font-bold hover:bg-[#6829C0] transition-all">Selecionar</button>
           </div>
         </div>
 
-        <div className="flex items-center gap-4 my-10">
+        {/* Política de desconto */}
+        <div className="border border-[#6829C0]/20 rounded-xl p-5 bg-[#6829C0]/[0.04] mb-16 flex items-start gap-3">
+          <Sparkles className="w-4 h-4 text-[#6829C0] flex-shrink-0 mt-0.5" />
+          <div>
+            <p className="text-xs font-bold text-[#F4F4F4] mb-1">Política de combo de serviços</p>
+            <p className="text-xs text-white/45 leading-relaxed">Se você contratar mais de um serviço da mesma plataforma (Google ou Meta), o serviço de menor valor entra com <span className="text-[#6829C0] font-bold">50% de desconto</span>. Os pacotes acima já consideram esse benefício.</p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4 my-16">
           <div className="h-px flex-1 bg-white/[0.06]" />
-          <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/25">Ou contrate individualmente</span>
+          <span className="text-[10px] font-bold tracking-[0.3em] uppercase text-white/25">Todos os Serviços da Agência</span>
           <div className="h-px flex-1 bg-white/[0.06]" />
         </div>
 
-        <div ref={cards.ref} className="grid sm:grid-cols-2 gap-px bg-white/[0.04]">
+        <div ref={cards.ref} className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.04]">
           {servicos.map((mod, i) => (
             <div key={i} className="bg-black p-8 hover:bg-white/[0.02] transition-all duration-500 flex flex-col" style={{ opacity: cards.visible ? 1 : 0, transform: cards.visible ? "translateY(0)" : "translateY(30px)", transition: `all 0.6s cubic-bezier(0.16,1,0.3,1) ${i * 100}ms` }}>
               <div className="flex items-start justify-between mb-6">
@@ -168,7 +166,6 @@ export const PrecosSection = () => {
                   </li>
                 ))}
               </ul>
-              {mod.note && <p className="text-[10px] text-white/25 italic mt-3 pt-3 border-t border-white/[0.04]">{mod.note}</p>}
               {!mod.price && (
                 <button onClick={() => document.getElementById("cta-final")?.scrollIntoView({ behavior: "smooth" })} className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-[#6829C0] hover:text-white transition-colors group/btn">
                   <MessageCircle className="w-3.5 h-3.5" />
@@ -183,5 +180,3 @@ export const PrecosSection = () => {
     </section>
   );
 };
-
-

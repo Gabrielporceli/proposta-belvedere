@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 function useCountUp(target: number, duration = 1800, decimals = 0) {
@@ -31,18 +31,21 @@ function useCountUp(target: number, duration = 1800, decimals = 0) {
 
   return { ref, count };
 }
-import { Check, TrendingUp, Users, Search, Smartphone, BarChart3, Zap, Target, Instagram } from "lucide-react";
+import { TrendingUp, Search, Smartphone, Target, MapPin } from "lucide-react";
 
 const nichoStats = [
-  { target: 1.2, suffix: "M+", label: "buscas/mes por material de construcao no Brasil", decimals: 1 },
-  { target: 76, suffix: "%", label: "das buscas locais resultam em visita ou contato", decimals: 0 },
-  { target: 88, suffix: "%", label: "dos consumidores pesquisam online antes de comprar", decimals: 0 },
-  { target: 0.90, prefix: "R$ ", suffix: "", label: "CPC medio no setor — um dos mais baixos do mercado", decimals: 2 },
+  { target: 1.2, suffix: "M+", label: "buscas mensais por \"distribuidora de bebidas\" e variações no Brasil", decimals: 1 },
+  { target: 76, suffix: "%", label: "dos pedidos de bebida começam com uma busca no celular ou pelo Google Maps", decimals: 0 },
+  { target: 88, suffix: "%", label: "dos clientes leem avaliações no Google antes de pedir bebida pela primeira vez", decimals: 0 },
+  { target: 0.85, prefix: "R$ ", suffix: "", label: "CPC médio no nicho de bebidas — barato e com altíssima recorrência de pedido", decimals: 2 },
 ];
 
 function StatCard({ stat }: { stat: typeof nichoStats[0] }) {
   const { ref, count } = useCountUp(stat.target, 1800, stat.decimals);
-  const display = `${stat.prefix ?? ""}${stat.decimals === 2 ? count.toFixed(2).replace(".", ",") : count}${stat.suffix}`;
+  const formattedNumber = stat.decimals > 0
+    ? count.toFixed(stat.decimals).replace(".", ",")
+    : count.toString();
+  const display = `${stat.prefix ?? ""}${formattedNumber}${stat.suffix}`;
   return (
     <div ref={ref} className="bg-black p-8 hover:bg-white/[0.02] transition-colors">
       <div className="text-[clamp(1.8rem,4vw,3rem)] font-bold text-[#6829C0] leading-none mb-3 tabular-nums">{display}</div>
@@ -53,51 +56,51 @@ function StatCard({ stat }: { stat: typeof nichoStats[0] }) {
 
 
 const googleData = [
-  { label: "material de construcao Mato Grosso", volume: "12.100/mes", intencao: "Alta" },
-  { label: "loja de construcao perto de mim", volume: "9.900/mes", intencao: "Alta" },
-  { label: "telha metalica preco MT", volume: "4.400/mes", intencao: "Alta" },
-  { label: "acabamento para casa construcao", volume: "8.100/mes", intencao: "Media" },
+  { label: "distribuidora de bebidas perto de mim", volume: "27.100/mês", intenção: "Alta" },
+  { label: "cerveja gelada delivery", volume: "9.900/mês", intenção: "Alta" },
+  { label: "distribuidora de bebidas 24 horas", volume: "5.400/mês", intenção: "Alta" },
+  { label: "distribuidora belvedere", volume: "720/mês", intenção: "Direta" },
 ];
 
 const features = [
   {
     icon: Search,
     num: "01",
-    title: "Alta intencao de compra no Google",
-    desc: "Quando alguem digita 'material de construcao em [cidade]' no Google, essa pessoa ja decidiu comprar. Diferente das redes sociais, o Google captura demanda ativa — o cliente esta pronto.",
-    highlight: "O nicho de construcao tem CPC baixo e alta taxa de conversao comparado a outros segmentos.",
+    title: "Quem busca bebida quer agora",
+    desc: "Quando alguém pesquisa \"distribuidora de bebidas perto de mim\" ou \"cerveja gelada delivery\", o churrasco já está marcado, a festa já começou ou a geladeira já tá vazia. É o momento de maior intenção de compra que existe.",
+    highlight: "No nicho de bebidas, o cliente decide em minutos. Estar no topo do Google é a diferença entre vender e ver o pedido ir pro concorrente.",
     visual: [
-      { kw: "material construcao Cuiaba", pos: "#1", cpc: "R$ 0,87" },
-      { kw: "loja acabamento MT", pos: "#2", cpc: "R$ 0,72" },
-      { kw: "construcao e reforma perto", pos: "#1", cpc: "R$ 1,10" },
+      { kw: "distribuidora bebidas perto de mim", pos: "#1", cpc: "R$ 0,78" },
+      { kw: "cerveja gelada delivery", pos: "#2", cpc: "R$ 0,92" },
+      { kw: "fardo de cerveja barato", pos: "#1", cpc: "R$ 0,65" },
     ],
   },
   {
-    icon: Smartphone,
+    icon: MapPin,
     num: "02",
-    title: "Landing Page focada em WhatsApp",
-    desc: "Uma pagina simples, rapida e direta. O unico objetivo e levar o visitante a clicar no botao do WhatsApp. Sem distracao, sem menu, sem links — so conversao.",
-    highlight: "Clientes de construcao preferem contato rapido. O WhatsApp e o canal de maior conversao nesse nicho.",
+    title: "Google Meu Negócio é onde a venda acontece",
+    desc: "No bebidas, mais de 70% dos pedidos novos chegam pelo Google Maps. Cliente abre o mapa, filtra por avaliação, vê foto da loja e já clica no WhatsApp. Sem ficha otimizada e patrocinada, você simplesmente não existe.",
+    highlight: "Patrocinar o Google Meu Negócio coloca a Belvedere acima dos concorrentes do bairro no exato momento da busca.",
+    visual: null,
+  },
+  {
+    icon: Smartphone,
+    num: "03",
+    title: "Landing Page que joga direto no WhatsApp",
+    desc: "Página objetiva, rápida e mobile-first. Um clique e o cliente já tá no WhatsApp com a mensagem pronta — combo, fardo, gelo, hora da entrega. Sem cardápio confuso, sem menu, sem distração.",
+    highlight: "No bebidas, quem demora pra responder perde o pedido. A landing existe pra encurtar o caminho até o atendimento.",
     visual: null,
   },
   {
     icon: Target,
-    num: "03",
-    title: "Meta Ads para remarketing e captacao",
-    desc: "Enquanto o Google captura quem ja busca, o Meta impacta por interesse e comportamento. Ideal para remarketing: reimpactar quem visitou o site mas nao entrou em contato.",
-    highlight: "Criativos produzidos por empresa parceira especializada em campanhas multi-plataforma.",
-    visual: null,
-  },
-  {
-    icon: Instagram,
     num: "04",
-    title: "Gestao e crescimento do Instagram",
-    desc: "Presenca ativa no Instagram gera autoridade e confianca. Publicamos e gerenciamos os conteudos que voce disponibiliza, com analise de crescimento e direcionamento estrategico.",
-    highlight: "Um Instagram ativo funciona como prova social e complementa as campanhas de trafego pago.",
+    title: "Meta Ads para o seu raio de entrega",
+    desc: "Enquanto o Google captura quem já está buscando, o Meta impacta o vizinho que ainda não conhece a Belvedere. Panfletagem digital nos bairros que você atende e remarketing pra reimpactar quem entrou em contato e sumiu.",
+    highlight: "É a panfletagem moderna: o anúncio cai direto no celular de quem mora dentro da sua área de entrega.",
     visual: [
-      { kw: "Seguidores atuais", pos: "2.642", cpc: "" },
-      { kw: "Publicacao dos conteudos", pos: "Gerenciada", cpc: "" },
-      { kw: "Analise de crescimento", pos: "Mensal", cpc: "" },
+      { kw: "Raio de entrega", pos: "Definido", cpc: "" },
+      { kw: "Panfletagem digital", pos: "Ativa", cpc: "" },
+      { kw: "Remarketing mensagem", pos: "Mensal", cpc: "" },
     ],
   },
 ];
@@ -111,11 +114,11 @@ export const FeatureTabsSection = () => {
           <p className="section-label mb-6">04 · Por que anunciar agora</p>
           <div className="grid md:grid-cols-2 gap-4 items-end">
             <h2 className="text-[clamp(2rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-tight text-[#F4F4F4]">
-              O mercado ja<br />
-              esta <em className="text-[#6829C0] not-italic">buscando.</em>
+              O cliente já<br />
+              está <em className="text-[#6829C0] not-italic">com sede.</em>
             </h2>
             <p className="text-sm text-white/40 leading-relaxed max-w-xs md:ml-auto">
-              O setor de construcao e acabamento tem um dos melhores custos por clique do mercado. Quem anunciar primeiro domina a regiao.
+              Bebida vende por impulso, urgência e proximidade. O tráfego pago é o que coloca a Belvedere na frente do cliente certo, na hora certa.
             </p>
           </div>
         </div>
@@ -144,15 +147,15 @@ export const FeatureTabsSection = () => {
                 </div>
                 <div className="flex items-center gap-5">
                   <span className="text-sm font-bold text-[#6829C0]">{row.volume}</span>
-                  <span className={`text-[9px] font-bold tracking-widest uppercase px-2 py-1 rounded-full border ${row.intencao === "Alta" ? "bg-green-500/10 text-green-400 border-green-500/20" : "bg-yellow-500/10 text-yellow-400 border-yellow-500/20"}`}>
-                    {row.intencao}
+                  <span className={`text-[9px] font-bold tracking-widest uppercase px-2 py-1 rounded-full border ${row.intenção === "Alta" ? "bg-green-500/10 text-green-400 border-green-500/20" : "bg-yellow-500/10 text-yellow-400 border-yellow-500/20"}`}>
+                    {row.intenção}
                   </span>
                 </div>
               </div>
             ))}
           </div>
           <div className="px-6 py-3 border-t border-white/[0.04] bg-white/[0.01]">
-            <span className="text-[10px] text-white/25 italic">*Estimativas baseadas em dados do Google Keyword Planner para a regiao Centro-Oeste</span>
+            <span className="text-[10px] text-white/25 italic">*Estimativas baseadas em dados do Google Keyword Planner para o nicho de bebidas no Brasil</span>
           </div>
         </div>
 
@@ -207,7 +210,7 @@ export const FeatureTabsSection = () => {
                   <span className="text-[9px] text-white/20 uppercase tracking-widest">Performance</span>
                   <div className="flex items-center gap-1">
                     <TrendingUp className="w-3 h-3 text-green-400" />
-                    <span className="text-[9px] text-green-400 font-bold">+{[24, 18, 31, 15][i]}% vs mes anterior</span>
+                    <span className="text-[9px] text-green-400 font-bold">+{[24, 18, 31, 15][i]}% vs mês anterior</span>
                   </div>
                 </div>
               </div>

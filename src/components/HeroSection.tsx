@@ -1,4 +1,4 @@
-﻿import { ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import goatLogo from "@/assets/goat-logo.png";
 import { useEffect, useState } from "react";
 
@@ -47,16 +47,15 @@ export const HeroSection = () => {
             className="text-[clamp(3.5rem,10vw,9rem)] font-bold leading-[0.92] tracking-tight text-[#F4F4F4] mb-8 transition-all duration-700 delay-300"
             style={{ opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(30px)" }}
           >
-            Resultado<br />
-            para o{" "}
-            <em className="text-[#6829C0] not-italic">negocio.</em>
+            Mais pedidos.<br />
+            Mais <em className="text-[#6829C0] not-italic">movimento.</em>
           </h1>
 
           <p
             className="text-base sm:text-lg text-white/45 max-w-sm leading-relaxed transition-all duration-700 delay-500"
             style={{ opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(20px)" }}
           >
-            Trafego pago e a ferramenta. O que medimos e faturamento, contatos e previsibilidade.
+            Tráfego pago é a ferramenta. O que medimos é WhatsApp tocando, balcão cheio e gelado saindo da geladeira.
           </p>
 
           <div
@@ -64,7 +63,7 @@ export const HeroSection = () => {
             style={{ opacity: loaded ? 1 : 0, transform: loaded ? "translateY(0)" : "translateY(16px)" }}
           >
             <p className="text-[10px] tracking-[0.3em] uppercase text-white/25 mb-1">Preparada para</p>
-            <p className="text-base font-bold text-[#F4F4F4]">Shop Construcao e Acabamento</p>
+            <p className="text-base font-bold text-[#F4F4F4]">Distribuidora Belvedere</p>
           </div>
         </div>
       </div>

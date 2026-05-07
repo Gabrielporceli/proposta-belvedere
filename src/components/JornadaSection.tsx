@@ -5,25 +5,25 @@ const steps = [
     step: "01",
     title: "Briefing & Estratégia",
     icon: Target,
-    description: "Análise profunda do seu negócio para desenhar a rota ideal até o paciente.",
+    description: "Mapeamento do raio de entrega, mix de produto e perfil de cliente da Belvedere.",
   },
   {
     step: "02",
-    title: "Criação & Copy",
+    title: "Criação & Setup",
     icon: MessageSquare,
-    description: "Desenvolvimento da landing page com foco total em conversão e persuasão.",
+    description: "Landing page, ficha do Google Meu Negócio e criativos prontos pra Meta.",
   },
   {
     step: "03",
-    title: "Setup & Tráfego",
+    title: "Tráfego & Traqueamento",
     icon: BarChart3,
-    description: "Configuração do Google Ads e traqueamento para escala acelerada.",
+    description: "Campanhas no ar com pixel e eventos medindo cada clique no WhatsApp.",
   },
   {
     step: "04",
-    title: "Go Live & Escala",
+    title: "Pedido & Otimização",
     icon: PhoneCall,
-    description: "Campanhas ativas trazendo leads qualificados direto para seu WhatsApp.",
+    description: "WhatsApp tocando, balcão cheio e ajuste mensal pra reduzir custo por pedido.",
   },
 ];
 
@@ -32,7 +32,7 @@ export const JornadaSection = () => {
     <section id="jornada" className="py-24 sm:py-32 px-4 sm:px-6 max-w-6xl mx-auto overflow-hidden">
       <div className="text-center mb-16 sm:mb-24">
         <h2 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold text-foreground mb-6 tracking-tight">
-          Do zero à venda em <span className="text-primary">4 etapas</span>
+          Do zero ao pedido em <span className="text-primary">4 etapas</span>
         </h2>
       </div>
 

@@ -1,8 +1,8 @@
-﻿interface MarqueeTickerProps {
+interface MarqueeTickerProps {
   reverse?: boolean;
 }
 
-const TICKER_TEXT = "GOOGLE ADS  \u2014  LANDING PAGE  \u2014  META ADS  \u2014  GOAT  \u2014  CONVERSAO WHATSAPP  \u2014  CONSTRUCAO E ACABAMENTO  \u2014  TRAFEGO PAGO  \u2014  INSTAGRAM  \u2014  ";
+const TICKER_TEXT = "GOOGLE ADS  —  LANDING PAGE  —  META ADS  —  GOAT  —  PEDIDO NO WHATSAPP  —  DELIVERY DE BEBIDAS  —  TRÁFEGO PAGO  —  GOOGLE MEU NEGÓCIO  —  ";
 
 export const MarqueeTicker = ({ reverse = false }: MarqueeTickerProps) => {
   const repeated = TICKER_TEXT.repeat(6);

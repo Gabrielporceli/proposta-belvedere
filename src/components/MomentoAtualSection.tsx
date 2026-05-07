@@ -1,4 +1,4 @@
-﻿import { TrendingUp, AlertTriangle } from "lucide-react";
+import { TrendingUp, AlertTriangle } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 
 export const MomentoAtualSection = () => {
@@ -16,14 +16,14 @@ export const MomentoAtualSection = () => {
           className="mb-16 transition-all duration-700"
           style={{ opacity: header.visible ? 1 : 0, transform: header.visible ? "translateY(0)" : "translateY(40px)" }}
         >
-          <p className="text-[10px] font-bold tracking-[0.4em] uppercase text-[#6829C0] mb-6">02 · Diagnostico</p>
+          <p className="text-[10px] font-bold tracking-[0.4em] uppercase text-[#6829C0] mb-6">02 · Diagnóstico</p>
           <div className="grid md:grid-cols-2 gap-6 items-end">
             <h2 className="text-[clamp(2rem,6vw,5rem)] font-bold leading-[0.95] tracking-tight text-[#F4F4F4]">
               O momento<br />
               <em className="text-[#6829C0] not-italic">atual.</em>
             </h2>
-            <p className="text-sm text-white/40 leading-relaxed max-w-sm md:ml-auto">
-              O mercado de materiais de construcao e acabamento e altamente buscado no Google. Quem nao aparece, perde para o concorrente.
+            <p className="text-sm text-white/40 leading-relaxed max-sm:w-full md:ml-auto">
+              No setor de bebidas, a decisão é por impulso e pelo que está mais perto. Quem não aparece no celular do cliente na hora do churrasco, da festa ou da reposição rápida, perde a venda pra concorrência da esquina.
             </p>
           </div>
         </div>
@@ -45,9 +45,9 @@ export const MomentoAtualSection = () => {
             </div>
             <ul className="space-y-6">
               {[
-                "Aparecer no topo do Google quando alguem busca materiais de construcao em Mato Grosso.",
-                "Landing page estrategica que converte visitantes em clientes pelo WhatsApp.",
-                "Gestao do Instagram para fortalecer a marca e gerar autoridade local.",
+                "Aparecer no topo de quem busca \"distribuidora de bebidas perto de mim\" no momento da sede.",
+                "Google Meu Negócio dominando o mapa do bairro com fotos, avaliações e botão direto para o WhatsApp.",
+                "Panfletagem digital no Instagram e Facebook para o cliente que mora na sua área de entrega.",
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <span className="text-[#6829C0] font-bold text-[10px] mt-1 flex-shrink-0 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
@@ -71,9 +71,9 @@ export const MomentoAtualSection = () => {
             </div>
             <ul className="space-y-6">
               {[
-                "Sem presenca no Google, clientes escolhem o concorrente que aparece primeiro.",
-                "Sem landing page dedicada, o trafego pago e desperdicado em paginas que nao convertem.",
-                "Sem gestao profissional do Instagram, a marca perde credibilidade e alcance organico.",
+                "Depender só de cliente fiel e do movimento de rua — sem nada novo entrando pelo digital.",
+                "Concorrente do bairro aparecendo primeiro no Google Maps e levando o pedido que era seu.",
+                "Investimento em mídia sem traqueamento — não dá pra saber qual anúncio gerou pedido no WhatsApp.",
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <span className="text-red-400/50 font-bold text-sm mt-0.5 flex-shrink-0">—</span>

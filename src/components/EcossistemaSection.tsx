@@ -1,16 +1,15 @@
-﻿import { useScrollReveal } from "@/hooks/useScrollReveal";
-import { Search, FileText, Flame, Target, BarChart3, Pencil, Instagram, Zap } from "lucide-react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { Search, FileText, Target, MapPin, Megaphone, MessageCircle, Activity, RefreshCw } from "lucide-react";
 
 const services = [
-  { icon: FileText, title: "Landing Page de Conversao", desc: "Pagina profissional focada em levar o visitante direto ao WhatsApp. Copy estrategica, design de alta conversao e estrutura otimizada para Google Ads." },
-  { icon: Search, title: "Google Ads", desc: "Campanhas de busca que aparecem no momento exato em que o cliente pesquisa por materiais de construcao e acabamento. Alto potencial de conversao no nicho." },
-  { icon: Target, title: "Meta Ads", desc: "Campanhas de captacao e remarketing no Facebook e Instagram. Ideal para reimpactar quem ja visitou o site mas nao entrou em contato." },
-  { icon: Flame, title: "Mapa de Calor", desc: "Analise visual do comportamento dos visitantes na landing page. Descubra onde clicam, ate onde rolam e o que ignoram para otimizar continuamente." },
-  { icon: Pencil, title: "Copy de Alta Conversao", desc: "Textos persuasivos e estrategicos escritos para guiar o visitante ate o contato pelo WhatsApp, aumentando a taxa de conversao." },
-  { icon: Target, title: "Rastreamento Completo", desc: "Configuracao de pixels, tags e conversoes para rastrear cada resultado e garantir dados precisos para otimizacao continua." },
-  { icon: Instagram, title: "Gestao do Instagram", desc: "Publicacao e gerenciamento dos conteudos que voce disponibiliza, com analise de crescimento e direcionamento estrategico do perfil." },
-  { icon: BarChart3, title: "Relatorios de Performance", desc: "Acompanhe cliques, impressoes e contatos gerados com relatorios claros e objetivos todo mes." },
-  { icon: Zap, title: "Otimizacao Continua", desc: "Campanhas constantemente refinadas — ajuste de lances, palavras-chave negativas, segmentacao e melhorias para maximizar resultados." },
+  { icon: Search, title: "Search Google", desc: "Aparecer no topo do Google quando o cliente busca \"distribuidora de bebidas perto de mim\", \"cerveja gelada delivery\" e termos de pedido imediato." },
+  { icon: Target, title: "Vendas Meta", desc: "Campanhas de catálogo no Instagram e Facebook com foco em conversão direta — combos, promoções de fardo e pacotes para festa." },
+  { icon: MessageCircle, title: "Leads Meta", desc: "Geração de pedidos qualificados via formulário ou direto no WhatsApp. Ideal para fechar pedido de evento, churrasco e confraternização." },
+  { icon: Megaphone, title: "Panfletagem Digital (Meta)", desc: "Distribuição massiva nos bairros que você atende. Reconhecimento local, visita ao perfil e crescimento de marca na área de entrega." },
+  { icon: MapPin, title: "Google Meu Negócio", desc: "Gestão e patrocínio da ficha da loja: fotos, avaliações, horários, mapas e Google Maps Ads para dominar a busca por bebidas no seu raio." },
+  { icon: FileText, title: "Landing Page", desc: "Página de alta conversão focada em mandar o cliente direto pro WhatsApp. Cardápio, combos, formas de pagamento e botão de pedido em destaque." },
+  { icon: RefreshCw, title: "Remarketing (Meta)", desc: "Reimpacta no Instagram e Facebook quem entrou em contato, visitou o perfil ou clicou no anúncio mas não fechou o pedido. Resgata venda perdida." },
+  { icon: Activity, title: "Traqueamento de Página", desc: "Pixel, eventos e relatórios configurados para medir cada clique no botão de WhatsApp e cada pedido gerado por campanha. Dado real, não achismo." },
 ];
 
 export const EcossistemaSection = () => {
@@ -20,14 +19,14 @@ export const EcossistemaSection = () => {
     <section className="bg-black px-8 sm:px-12 md:px-16 py-24 sm:py-32">
       <div className="max-w-6xl mx-auto">
         <div ref={header.ref} className="mb-16 transition-all duration-700" style={{ opacity: header.visible ? 1 : 0, transform: header.visible ? "translateY(0)" : "translateY(40px)" }}>
-          <p className="section-label mb-6">03 · Solucoes</p>
+          <p className="section-label mb-6">03 · Soluções</p>
           <div className="grid md:grid-cols-2 gap-4 items-end">
             <h2 className="text-[clamp(2rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-tight text-[#F4F4F4]">
               Ecossistema<br />
               <em className="text-[#6829C0] not-italic">digital completo.</em>
             </h2>
             <p className="text-sm text-white/40 leading-relaxed max-w-xs md:ml-auto">
-              Trafego pago, landing page e gestao de Instagram. Tudo integrado para maximizar seus resultados.
+              Tudo que a Goat oferece para distribuidora de bebidas: Google, Meta, Google Meu Negócio, Landing Page e gestão de tráfego com dado.
             </p>
           </div>
         </div>
@@ -49,5 +48,3 @@ export const EcossistemaSection = () => {
     </section>
   );
 };
-
-
